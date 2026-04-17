@@ -633,7 +633,11 @@ def logout(request: Request):
 def flights_ui(request: Request):
     user = get_session_user(request)
     if user is None:
-        return RedirectResponse(url="/login", status_code=HTTP_303_SEE_OTHER)
+        return templates.TemplateResponse(
+            request,
+            "flights.html",
+            i18n_ctx(request, {"flights": [], "user": None}),
+        )
 
     _db = SessionLocal()
     try:

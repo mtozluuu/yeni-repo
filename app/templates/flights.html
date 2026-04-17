@@ -245,13 +245,20 @@ body {
 {% block content %}
 <div class="flights-header">
     <div class="flights-title">Uçuşlar</div>
+    {% if user %}
     <div class="flights-actions">
         <input class="flights-search" type="text" placeholder="Ara..." />
         <a href="/flights-ui/new" class="flights-add-btn">+ Yeni Uçuş</a>
     </div>
+    {% endif %}
 </div>
 
 <div class="flights-card-list">
+    {% if not user %}
+    <div style="color:#dbeafe;font-size:1.05rem;padding:2rem 1rem;background:rgba(15,23,42,0.45);border-radius:16px;border:1px solid rgba(148,163,184,0.28);">
+        Log in to view flights and operational details.
+    </div>
+    {% endif %}
     {% for flight in flights %}
     <div class="flight-card">
         <div class="flight-card-badges">
