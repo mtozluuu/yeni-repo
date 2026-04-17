@@ -92,3 +92,11 @@ def test_change_password_page_uses_shared_layout_and_keeps_themed_background(reg
     assert "Şifre Değiştir" in response.text
     assert '<header class="topbar">' in response.text
     assert 'url("/static/images/wolf.png")' in response.text
+
+
+def test_edit_and_maintenance_pages_keep_themed_background(regression_client):
+    for path in ("/admin-ui/flights/1/edit", "/flights-ui/1/maintenance"):
+        response = regression_client.get(path)
+        assert response.status_code == 200
+        assert '<header class="topbar">' in response.text
+        assert 'url("/static/images/wolf.png")' in response.text
