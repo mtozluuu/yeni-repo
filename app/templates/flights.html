@@ -229,6 +229,15 @@ body {
 }
 .flight-card-footer .detail-link:hover { color: #fff; }
 
+.unauthenticated-placeholder {
+    color: #dbeafe;
+    font-size: 1.05rem;
+    padding: 2rem 1rem;
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
 @media (max-width: 900px) {
     .flights-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .flights-title { font-size: 2.05rem; }
@@ -255,8 +264,8 @@ body {
 
 <div class="flights-card-list">
     {% if not user %}
-    <div style="color:#dbeafe;font-size:1.05rem;padding:2rem 1rem;background:rgba(15,23,42,0.45);border-radius:16px;border:1px solid rgba(148,163,184,0.28);">
-        Log in to view flights and operational details.
+    <div class="unauthenticated-placeholder">
+        {{ t("flights.login_prompt") }}
     </div>
     {% endif %}
     {% for flight in flights %}

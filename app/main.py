@@ -33,6 +33,7 @@ TRANSLATIONS = {
         "nav.api_docs": "API Docs",
         "nav.login": "Login",
         "nav.logout": "Logout",
+        "flights.login_prompt": "Log in to view flights and operational details.",
 
         "msg.error.invalid_login": "Invalid username or password.",
         "msg.error.invalid_role": "Invalid role selected.",
@@ -199,6 +200,7 @@ TRANSLATIONS = {
         "nav.api_docs": "API Dokümantasyonu",
         "nav.login": "Giriş",
         "nav.logout": "Çıkış",
+        "flights.login_prompt": "Uçuşları ve operasyon detaylarını görmek için giriş yapın.",
 
         "msg.error.invalid_login": "Kullanıcı adı veya şifre hatalı.",
         "msg.error.invalid_role": "Geçersiz rol seçildi.",
